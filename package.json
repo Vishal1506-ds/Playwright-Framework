@@ -6,9 +6,27 @@
   
   "description": "",
   
-  "main": "index.js",
+  "main": "./extension.js",
+  "displayName": "Playwright Hybrid Framework Tools",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "activationEvents": [
+    "onCommand:playwrightHybridFramework.openTestCaseReview"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "playwrightHybridFramework.openTestCaseReview",
+        "title": "Playwright Framework: Review Test Cases"
+      }
+    ]
+  },
   
-  "scripts": {},
+  "scripts": {
+    "test:workbook-ui": "node --test utilities/test-case-workbook.test.js utilities/test-case-review-extension.test.js"
+  },
   
   "keywords": [],
   

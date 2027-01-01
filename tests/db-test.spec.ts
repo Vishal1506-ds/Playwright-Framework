@@ -13,14 +13,14 @@ test.describe('Login Tests', () => {
     });
 
 //test case 1 :Verify fetching all customer records from customers table
-test('Verify all customer records from MySQL', async () => {
+test('CUSTDB-DB-001  |Verify all customer records from MySQL', async () => {
          const query = Query["countOfCustomers"]; 
 
         await dbTestSteps.allCustomerRecordsCount(query);
 });
 
 //test case 2 :Verify customer details using customer ID
-test('Verify customer details using customer ID', async () => {
+test('CUSTDB-DB-002  |Verify customer details using customer ID', async () => {
 
         const query = Query["customerDetailsById"];
         const customerId = data["customerId"];
@@ -29,7 +29,7 @@ test('Verify customer details using customer ID', async () => {
 });
 
 //test case 3 :Verify customers based on city
-test('Verify customers based on city', async () => {
+test('CUSTDB-DB-003  |Verify customers based on city', async () => {
 
      const query = Query["customersByCity"];
      const city = data["city"];
@@ -38,7 +38,7 @@ test('Verify customers based on city', async () => {
 });
 
 //test case 4 : Verify fetching orders based on order status
-test('Verify orders based on order status', async () => {
+test('CUSTDB-DB-004  |Verify orders based on order status', async () => {
 
      const query = Query["ordersByStatus"];
      const status = data["status"];
@@ -47,7 +47,7 @@ test('Verify orders based on order status', async () => {
 });
 
 //test case 5 : Verify fetching orders with amount greater than ?
-test('Verify orders with amount greater than ?', async () => {
+test('CUSTDB-DB-005  |Verify orders with amount greater than ?', async () => {
 
      const query = Query["orderAmount"];
      const amount = data["amount"];
@@ -56,7 +56,7 @@ test('Verify orders with amount greater than ?', async () => {
 });
 
  // test case 6 : Verify customer and order details using INNER JOIN
-    test(' Verify customer and order details using INNER JOIN', async ()=>{
+    test('CUSTDB-DB-006  |Verify customer and order details using INNER JOIN', async ()=>{
 
          const query = Query["customerAndOrdersInnerJoin"];
 
@@ -65,7 +65,7 @@ test('Verify orders with amount greater than ?', async () => {
     })
 
   // test case 7 : Verify fetching all orders for a specific customer using INNER JOIN
-   test('Verify fetching all orders for a specific customer using INNER JOIN', async ()=>{
+   test('CUSTDB-DB-007  |Verify fetching all orders for a specific customer using INNER JOIN', async ()=>{
 
          const query = Query["orderForSpecificCustomer"];
           const customerId = data["customerId"];
@@ -75,7 +75,7 @@ test('Verify orders with amount greater than ?', async () => {
     })  
 
     // test case 9 :Verify total order amount for each customer using INNER JOIN and SUM
-    test('Verify total order amount for each customer using INNER JOIN and SUM', async ()=>{
+    test('CUSTDB-DB-009  |Verify total order amount for each customer using INNER JOIN and SUM', async ()=>{
 
          const query = Query["sumOfTotalAmount"];
           const customerId = data["customerId"];
@@ -85,7 +85,7 @@ test('Verify orders with amount greater than ?', async () => {
     })  
 
     //test case 10 : Verify fetching customers having Paid orders using INNER JOIN
-    test.only('Verify fetching customers having Paid orders using INNER JOIN',async ()=>{
+    test('CUSTDB-DB-010  |Verify fetching customers having Paid orders using INNER JOIN',async ()=>{
 
         const query = Query["paidOrders"];
         const status = data["status"];

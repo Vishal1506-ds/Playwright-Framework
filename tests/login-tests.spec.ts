@@ -11,30 +11,30 @@ test.describe('Login Tests', () => {
         loginPageSteps = new LoginPageSteps(page);
     });
 
-    //test case 1 : Verify Login Page is displayed
-    test('Verify Login Page is displayed', async ({page}) => {
+    //hrm-LOGIN-001 : Verify Login Page is displayed
+    test('hrm-LOGIN-001  | Verify Login Page is displayed', async ({page}) => {
         const testData= data["Verify valid login"];
         await loginPageSteps.launchApplication();
         await loginPageSteps.verifyLoginPageIsDisplayed(testData.title);       
     });
 
-    //test case 2 : Verify Username | Username should be entered successfully
-    test(" Username should be entered successfully", async ({page}) => {
+    //hrm-LOGIN-002 : Verify Username | Username should be entered successfully
+    test("hrm-LOGIN-002  | Username should be entered successfully", async ({page}) => {
         const testData= data["Verify valid login"];
         await loginPageSteps.launchApplication();
         await loginPageSteps.verifyUsernameField(testData.username);
     })
 
-    // test case 3 : Verify Password | Password should be entered successfully and masked
-    test("Password should be entered successfully and masked", async ({page})=>{
+    //hrm-LOGIN-003 : Verify Password | Password should be entered successfully and masked
+    test("hrm-LOGIN-003  | Password should be entered successfully and masked", async ({page})=>{
          const testData= data["Verify valid login"];
 
         await loginPageSteps.launchApplication();
         await loginPageSteps.verifyPasswordField(testData.password);
     })
 
-    // test case 4 : Login With Valid Credentials
-    test("Login With Valid Credentials", async ({page})=>{
+    //hrm-LOGIN-004 : Login With Valid Credentials
+    test("hrm-LOGIN-004  | Login With Valid Credentials", async ({page})=>{
         const testData= data["Verify valid login"];
         await loginPageSteps.launchApplication();
         await loginPageSteps.verifyUsernameField(testData.username);
@@ -43,8 +43,8 @@ test.describe('Login Tests', () => {
         await loginPageSteps.verifySuccessfulLogin();
     })
 
-    // test case 5 : Login With Invalid Username
-    test("Login With Invalid Username", async ({page})=>{
+    //hrm-LOGIN-005 : Login With Invalid Username
+    test("hrm-LOGIN-005  | Login With Invalid Username", async ({page})=>{
         const testData1= data["Verify invalid login"];
           const testData2= data["Verify valid login"];
         await loginPageSteps.launchApplication();
@@ -54,8 +54,8 @@ test.describe('Login Tests', () => {
        
     })
 
-        // test case 6 : Login With Invalid Password
-    test("Login With Invalid Password", async ({page})=>{
+        // hrm-LOGIN-006 : Login With Invalid Password
+    test("hrm-LOGIN-006  | Login With Invalid Password", async ({page})=>{
         const testData1= data["Verify invalid login"];
           const testData2= data["Verify valid login"];
         await loginPageSteps.launchApplication();
@@ -67,8 +67,8 @@ test.describe('Login Tests', () => {
     })
 
 
-        // test case 7 : Login With Empty username Credentials
-    test("Login With username Empty Credentials", async ({page})=>{
+        // hrm-LOGIN-007 : Login With Empty username Credentials
+    test("hrm-LOGIN-007  | Login With username Empty Credentials", async ({page})=>{
          const testData= data["Verify valid login"];
 
         await loginPageSteps.launchApplication();
@@ -79,8 +79,8 @@ test.describe('Login Tests', () => {
     })
 
     
-        // test case 8 : Login With Empty Password Credentials
-    test("Login With Password Empty Credentials", async ({page})=>{
+        // hrm-LOGIN-008 : Login With Empty Password Credentials
+    test("hrm-LOGIN-008  | Login With Password Empty Credentials", async ({page})=>{
          const testData= data["Verify valid login"];
 
         await loginPageSteps.launchApplication();
@@ -90,8 +90,8 @@ test.describe('Login Tests', () => {
 
     })
 
-    // test case 9 : Verify Forgot Password Link
-    test("Verify Forgot Password Link", async ({page})=>{
+    // hrm-LOGIN-009 : Verify Forgot Password Link
+    test("hrm-LOGIN-009  | Verify Forgot Password Link", async ({page})=>{
         const testData= data["Verify valid login"]; 
          await loginPageSteps.launchApplication();
          await loginPageSteps.verifyForgetPasswordLink();
